@@ -36,3 +36,9 @@ Optional Arguments:
   --verbose [yes/no]    Print additional information (Default: no)
 
 ```
+
+### max_anchor_dist
+
+Only considering the immediatly neighboring genes of a miRNA can lead to spuriously rejected training sequences due to assembly gaps, missing annotation or insensitive orthology assignments.
+
+If any of these concerns may apply to your core species, you may increase the max_anchor_dist to consider also more distant neighbors as syntenic anchors if no shared syntenic region could be identified with more proximal genes.
