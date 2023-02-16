@@ -12,7 +12,7 @@ python nc_coreset.py -p <parameters.yaml> -n <mirnas.tsv> -o <outdir>
 ###                                     ###
 ###########################################
 
-usage: coreset.py [-h] -p <path> -n <path> -o <path> [--threads [int]] [--mgi [int]] [--dust [yes/no]] [--create_model [yes/no]] [--idtype [str]]
+usage: ncCreate [-h] -p <path> -n <path> -o <path> [--threads [int]] [--mgi [int]] [--dust [yes/no]] [--create_model [yes/no]] [--idtype [str]] [--max_anchor_dist [int]] [--verbose [yes/no]]
 
 Build Covariance models of reference miRNAs from core set of orthologs.
 
@@ -27,8 +27,12 @@ Required Arguments:
 Optional Arguments:
   --threads [int]       Number of CPU cores to use (Default: All available)
   --mgi [int]           Maximum number of gene insertions in the core species (Default: 3)
-  --dust [yes/no]       Use BLASTn dust filter. Will not build models from repeat regions. (Default: yes)
+  --dust [yes/no]       Use BLASTn dust filter. Will not build models from repeat regions if "yes". (Default: no)
   --create_model [yes/no]
                         set to "no" if you only want to create the alignment. (Default: yes)
-  --idtype [str]        Choose the ID in the reference gff file that is compared to the IDs in the pairwise orthologs file (default:ID) Options: ID, Name, GeneID, gene_id
+  --idtype [str]        Choose the ID in the reference gff file that is compared to the IDs in the pairwise orthologs file (default:GeneID) Options: ID, Name, GeneID, gene_id, CDS
+  --max_anchor_dist [int]
+                        Number of additional genes to the left and right of the reference miRNA that are to be considered as syntenic anchors. (Default: 3)
+  --verbose [yes/no]    Print additional information (Default: no)
+
 ```
